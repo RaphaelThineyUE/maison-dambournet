@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { products, formatPrice } from "@/lib/products";
+import { CartLink } from "@/components/cart-link";
 
 export const metadata = {
   title: "Nos vinaigrettes — Maison Dambournet",
@@ -9,10 +10,11 @@ export const metadata = {
 export default function ProductsPage() {
   return (
     <div className="min-h-screen bg-zinc-50 dark:bg-black">
-      <header className="border-b border-zinc-200 dark:border-zinc-800 px-6 py-5">
+      <header className="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800 px-6 py-5">
         <Link href="/" className="text-sm uppercase tracking-[0.3em] text-zinc-500 dark:text-zinc-400 hover:text-black dark:hover:text-white transition-colors">
           ← Maison Dambournet
         </Link>
+        <CartLink />
       </header>
 
       <main className="mx-auto max-w-5xl px-6 py-16">
