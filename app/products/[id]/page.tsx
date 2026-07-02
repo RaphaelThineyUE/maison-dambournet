@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProduct, products, formatPrice } from "@/lib/products";
+import { CartLink } from "@/components/cart-link";
+import { AddToCartForm } from "@/components/add-to-cart-form";
 import type { Metadata } from "next";
 
 interface Props {
@@ -28,13 +30,14 @@ export default async function ProductPage({ params }: Props) {
 
   return (
     <div className="min-h-screen bg-zinc-50 dark:bg-black">
-      <header className="border-b border-zinc-200 dark:border-zinc-800 px-6 py-5">
+      <header className="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800 px-6 py-5">
         <Link
           href="/products"
           className="text-sm uppercase tracking-[0.3em] text-zinc-500 dark:text-zinc-400 hover:text-black dark:hover:text-white transition-colors"
         >
           ← Nos vinaigrettes
         </Link>
+        <CartLink />
       </header>
 
       <main className="mx-auto max-w-4xl px-6 py-16">
@@ -99,11 +102,9 @@ export default async function ProductPage({ params }: Props) {
               </p>
             </div>
 
-            {/* CTA placeholder */}
-            <div className="mt-8 rounded-xl border border-dashed border-zinc-300 dark:border-zinc-700 p-4 text-center">
-              <p className="text-sm text-zinc-400 dark:text-zinc-500">
-                Commande en ligne bientôt disponible
-              </p>
+            {/* Add to cart */}
+            <div className="mt-8">
+              <AddToCartForm product={product} />
             </div>
           </div>
         </div>
